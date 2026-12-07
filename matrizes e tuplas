@@ -1,0 +1,113 @@
+# Faça um algoritmo para calcular o determinante de uma matriz de tamanho 2 x 2 (2 linhas e 2 colunas). O determinante é calculado da seguinte forma:
+
+matriz = []
+
+for i in range(2):
+    linha = []
+    for j in range(2):
+        valor = float(input(f"Digite o valor para posição [{i}][{j}]: "))
+        linha.append(valor)
+    matriz.append(linha)
+
+# Mapeando posições: a=[0][0], b=[0][1], c=[1][0], d=[1][1]
+det = (matriz[0][0] * matriz[1][1]) - (matriz[0][1] * matriz[1][0])
+
+print(f"\nDeterminante da matriz 2x2: {det}")
+
+# Faça um algoritmo que solicite o valor de 2 matrizes de tamanho 4 x 3 (4 linhas e 3 colunas). Em seguida, faça a soma dessas 2 matrizes em uma terceira matriz. Apresente o resultado em formato de tabela na tela.
+
+def ler_matriz(nome):
+    print(f"\n--- Preencha a Matriz {nome} (4x3) ---")
+    matriz = []
+    for i in range(4):
+        linha = []
+        for j in range(3):
+            valor = float(input(f"{nome}[{i}][{j}]: "))
+            linha.append(valor)
+        matriz.append(linha)
+    return matriz
+
+matriz_a = ler_matriz("A")
+matriz_b = ler_matriz("B")
+
+# Soma das matrizes
+matriz_soma = []
+for i in range(4):
+    linha_soma = []
+    for j in range(3):
+        linha_soma.append(matriz_a[i][j] + matriz_b[i][j])
+    matriz_soma.append(linha_soma)
+
+# Exibição em formato de tabela
+print("\n--- Matriz Resultado (A + B) ---")
+for linha in matriz_soma:
+    for valor in linha:
+        print(f"{valor:8.2f}", end=" ")
+    print()  # Quebra de linha ao fim de cada linha da matriz
+
+# Construa um algoritmo que solicite para o usuário o nome e idade de 10 pessoas, armazenando o nome e a idade de cada pessoa em uma tupla. Depois, apresente as pessoas em 2 grupos distintos: primeiro as pessoas com menos de 18 anos e, depois, as pessoas com 18 anos ou mais.
+
+pessoas = []
+
+for i in range(10):
+    print(f"\nPessoa {i + 1}:")
+    nome = input("Nome: ")
+    idade = int(input("Idade: "))
+    # Armazena como tupla (imutável)
+    registro = (nome, idade)
+    pessoas.append(registro)
+
+print("\n--- Pessoas com MENOS de 18 anos ---")
+for nome, idade in pessoas:
+    if idade < 18:
+        print(f"- {nome} ({idade} anos)")
+
+print("\n--- Pessoas com 18 anos ou MAIS ---")
+for nome, idade in pessoas:
+    if idade >= 18:
+        print(f"- {nome} ({idade} anos)")
+
+# Faça um algoritmo que solicite os valores de uma matriz de tamanho 3 x 3. Depois, analise se a matriz informada é uma matriz identidade ou não, mostrando na tela uma mensagem para informar isso. Uma matriz identidade é uma matriz em que a diagonal principal é composta pelo número 1, enquanto que os demais valores são todos 0:
+
+matriz = []
+
+for i in range(3):
+    linha = []
+    for j in range(3):
+        valor = int(input(f"Digite o valor para [{i}][{j}]: "))
+        linha.append(valor)
+    matriz.append(linha)
+
+eh_identidade = True
+
+for i in range(3):
+    for j in range(3):
+        if i == j and matriz[i][j] != 1:
+            eh_identidade = False
+        elif i != j and matriz[i][j] != 0:
+            eh_identidade = False
+
+if eh_identidade:
+    print("\nA matriz informada É uma matriz identidade.")
+else:
+    print("\nA matriz informada NÃO é uma matriz identidade.")
+
+# Faça um algoritmo para calcular o determinante de uma matriz de tamanho 3 x 3. O determinante é calculado da seguinte forma:
+
+m = []
+
+for i in range(3):
+    linha = []
+    for j in range(3):
+        valor = float(input(f"Digite o valor para [{i}][{j}]: "))
+        linha.append(valor)
+    m.append(linha)
+
+# Atribuindo variáveis conforme o enunciado
+a, b, c = m[0][0], m[0][1], m[0][2]
+d, e, f = m[1][0], m[1][1], m[1][2]
+g, h, i = m[2][0], m[2][1], m[2][2]
+
+det = (a * e * i) + (b * f * g) + (c * d * h) - (c * e * g) - (b * d * i) - (a * f * h)
+
+print(f"\nDeterminante da matriz 3x3: {det}")
